@@ -19,10 +19,11 @@ const isUuid = (str: string) =>
 const LEGAL_NAV = [
   { slug: 'rueckgabe-und-erstattung', label: 'Rückgabe & Erstattung', icon: '🔄' },
   { slug: 'agb', label: 'AGB', icon: '📜' },
-  { slug: 'datenschutz', label: 'Datenschutz', icon: '🔒' },
-  { slug: 'lieferzeiten', label: 'Lieferzeiten & Versand', icon: '🚚' },
-  { slug: 'zahlungsinformationen', label: 'Zahlungsinfos', icon: '💳' },
+  { slug: 'datenschutzrichtlinie', label: 'Datenschutz', icon: '🔒' },
+  { slug: 'versandrichtlinien', label: 'Lieferzeiten & Versand', icon: '🚚' },
+  { slug: 'zahlungpolitik', label: 'Zahlungsinfos', icon: '💳' },
   { slug: 'impressum', label: 'Impressum', icon: '⚖️' },
+  { slug: 'nutzungsbedingungen-der-website', label: 'Nutzungsbedingungen', icon: '📋' },
 ];
 
 export async function generateMetadata({
@@ -117,7 +118,7 @@ export default async function CatchAllPage({
       const currentSlug = singleSlug;
       const isLegalSlug = LEGAL_NAV.some(item =>
         item.slug === currentSlug
-      ) || ['agb', 'datenschutz', 'impressum', 'rueckgabe-und-erstattung', 'lieferzeiten', 'zahlungsinformationen'].includes(currentSlug);
+      ) || ['agb', 'datenschutzrichtlinie', 'impressum', 'rueckgabe-und-erstattung', 'versandrichtlinien', 'zahlungpolitik', 'nutzungsbedingungen-der-website', 'ueber-uns'].includes(currentSlug);
 
       return (
         <div className="min-h-screen bg-stone-50/60 flex flex-col py-8 sm:py-12">
@@ -148,7 +149,7 @@ export default async function CatchAllPage({
                   {page.title}
                 </h1>
                 <p className="text-stone-300 text-xs sm:text-sm leading-relaxed">
-                  HLG Hausgeräte • Borseler Chaussee 123, 22453 Hamburg, Deutschland • Zuverlässige Lieferung &amp; Kundenservice.
+                  HH Hausgeräte UG • Brockhäger Str. 15, 33330 Gütersloh, Deutschland • Zuverlässige Lieferung &amp; Kundenservice.
                 </p>
               </div>
             </div>

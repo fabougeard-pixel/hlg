@@ -48,7 +48,7 @@ async function getTransporter() {
 
   const storeName = settings.STORE_NAME || settings.NEXT_PUBLIC_STORE_NAME || process.env.NEXT_PUBLIC_STORE_NAME || "HLG Hausgeräte";
   const storeEmail = settings.CONTACT_EMAIL_DISPLAY || settings.FOOTER_SUPPORT_EMAIL || 'info@hlghausgeraete.de';
-  const storeAddress = settings.CONTACT_ADDRESS || settings.FOOTER_ADDRESS_1 || 'Borseler Chaussee 123, 22453 Hamburg, Deutschland';
+  const storeAddress = settings.CONTACT_ADDRESS || settings.FOOTER_ADDRESS_1 || 'Brockhäger Str. 15, 33330 Gütersloh, Deutschland';
   const logo = settings.HEADER_LOGO_IMAGE || settings.STYLE2_LOGO || '';
 
   // Clean from address: avoid gamingbm.com or bare 'resend' username
@@ -251,7 +251,7 @@ export async function sendClientOrderConfirmation(order: any, userEmail: string,
       logo: '',
       storeName: 'HLG Hausgeräte',
       storeEmail: 'info@hlg-hausgeraete.de',
-      storeAddress: 'Borseler Chaussee 123, 22453 Hamburg'
+      storeAddress: 'Brockhäger Str. 15, 33330 Gütersloh'
     }));
     
     const logoHtml = logo
@@ -640,7 +640,7 @@ export async function sendOrderStatusUpdate(order: any, userEmail: string, statu
       logo: '',
       storeName: 'HLG Hausgeräte',
       storeEmail: 'info@hlg-hausgeraete.de',
-      storeAddress: 'Borseler Chaussee 123, 22453 Hamburg'
+      storeAddress: 'Brockhäger Str. 15, 33330 Gütersloh'
     }));
     
     const logoHtml = logo
@@ -834,7 +834,7 @@ export async function sendAbandonedCartRecoveryEmail(cart: any, userEmail: strin
       logo: '',
       storeName: 'HLG Hausgeräte',
       storeEmail: 'info@hlg-hausgeraete.de',
-      storeAddress: 'Borseler Chaussee 123, 22453 Hamburg'
+      storeAddress: 'Brockhäger Str. 15, 33330 Gütersloh'
     }));
     
     const logoHtml = logo
@@ -961,7 +961,7 @@ export async function sendReviewRequestEmail(order: any, userEmail: string, user
     const { logo, storeName, storeAddress } = await getTransporter().catch(() => ({
       logo: '',
       storeName: 'HLG Hausgeräte',
-      storeAddress: 'Borseler Chaussee 123, 22453 Hamburg'
+      storeAddress: 'Brockhäger Str. 15, 33330 Gütersloh'
     }));
     
     const logoHtml = logo
@@ -1068,7 +1068,7 @@ export async function sendLowStockAlertEmail(
     const { logo, storeName, storeAddress } = await getTransporter().catch(() => ({
       logo: '',
       storeName: 'HLG Hausgeräte',
-      storeAddress: 'Borseler Chaussee 123, 22453 Hamburg'
+      storeAddress: 'Brockhäger Str. 15, 33330 Gütersloh'
     }));
     
     const logoHtml = logo
@@ -1126,7 +1126,7 @@ export async function sendAdminNewChatMessageEmail(
     const { logo, storeName, storeAddress } = await getTransporter().catch(() => ({
       logo: '',
       storeName: 'HLG Hausgeräte',
-      storeAddress: 'Borseler Chaussee 123, 22453 Hamburg'
+      storeAddress: 'Brockhäger Str. 15, 33330 Gütersloh'
     }));
     
     const logoHtml = logo
@@ -1190,7 +1190,7 @@ export async function sendNewsletterWelcomeEmail(userEmail: string) {
       logo: '',
       storeName: 'HLG Hausgeräte',
       storeEmail: 'info@hlg-hausgeraete.de',
-      storeAddress: 'Borseler Chaussee 123, 22453 Hamburg'
+      storeAddress: 'Brockhäger Str. 15, 33330 Gütersloh'
     }));
 
     // Read dynamic Thank-You coupon code & amount from settings

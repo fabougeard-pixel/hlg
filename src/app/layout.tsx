@@ -120,8 +120,45 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   }
 
   const defaultFooterColumns = [
-    { title: 'Kundenservice', links: [{ label: 'Kontakt', url: `/${contactSlug}` }, { label: 'Rückgabe & Erstattung', url: '/rueckgabe-und-erstattung' }] },
-    { title: 'Mein Konto', links: [{ label: 'Shop', url: '/shop' }, { label: 'Warenkorb', url: '/cart' }] }
+    {
+      title: 'Rechtliche Links',
+      links: [
+        { label: 'AGB', url: '/agb' },
+        { label: 'Über uns', url: '/ueber-uns' },
+        { label: 'Impressum', url: '/impressum' },
+        { label: 'Lieferzeiten', url: '/versandrichtlinien' },
+        { label: 'Zahlungsinfos', url: '/zahlungpolitik' },
+        { label: 'Rückgabe- und Widerrufsbelehrung', url: '/rueckgabe-und-erstattung' },
+        { label: 'Kontakt', url: `/${contactSlug}` },
+      ],
+    },
+    {
+      title: 'Konto',
+      links: [
+        { label: 'Mein Konto', url: '/account' },
+        { label: 'Warenkorb', url: '/cart' },
+        { label: 'Meine Bestellungen', url: '/account/orders' },
+        { label: 'Checkout', url: '/checkout' },
+        { label: 'Vergleiche', url: '/compare' },
+        { label: 'Wunschliste', url: '/wishlist' },
+        { label: 'Datenschutzrichtlinie', url: '/datenschutzrichtlinie' },
+        { label: 'Nutzungsbedingungen der Website', url: '/nutzungsbedingungen-der-website' },
+      ],
+    },
+    {
+      title: 'Alle Kategorien',
+      links: [
+        { label: 'Gaming', url: '/shop?category=gaming' },
+        { label: 'Geschirrspüler', url: '/shop?category=geschirrspueler-grosse-haushaltsgeraete' },
+        { label: 'Herde', url: '/shop?category=herde' },
+        { label: 'Kaffeemaschinen', url: '/shop?category=kaffeemaschinen' },
+        { label: 'Küchenmaschinen', url: '/shop?category=kuechenmaschinen' },
+        { label: 'Kühlen & Gefrieren', url: '/shop?category=kuehlen-gefrieren' },
+        { label: 'Staubsauger & Reiniger', url: '/shop?category=staubsauger-reiniger' },
+        { label: 'Waschmaschinen', url: '/shop?category=waschmaschinen' },
+        { label: 'Waschtrockner', url: '/shop?category=waschtrockner' },
+      ],
+    },
   ];
   let footerColumns = defaultFooterColumns;
   try {
@@ -167,7 +204,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     footerBgColor: settingsMap.FOOTER_BG_COLOR || '#0f172a',
     footerTextColor: settingsMap.FOOTER_TEXT_COLOR || '#d1d5db',
     footerHeadingColor: settingsMap.FOOTER_HEADING_COLOR || '#ffffff',
-    footerAddress1: settingsMap.FOOTER_ADDRESS_1 ?? 'Deutschland',
+    footerAddress1: settingsMap.FOOTER_ADDRESS_1 || 'Brockhäger Str. 15, 33330 Gütersloh, Deutschland',
     footerAddress2: settingsMap.FOOTER_ADDRESS_2 ?? 'Zuverlässige Lieferung direkt zu Ihnen nach Hause',
     footerLocationsTitle: settingsMap.FOOTER_LOCATIONS_TITLE || 'Liefergebiet',
     footerNewsletterTitle: settingsMap.FOOTER_NEWSLETTER_TITLE || 'HLG Hausgeräte Newsletter',
@@ -286,9 +323,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               "priceRange": "€€",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": settingsMap.FOOTER_ADDRESS_1 || 'Borseler Chaussee 123',
-                "postalCode": "22453",
-                "addressLocality": "Hamburg",
+                "streetAddress": settingsMap.FOOTER_ADDRESS_1 || 'Brockhäger Str. 15',
+                "postalCode": "33330",
+                "addressLocality": "Gütersloh",
                 "addressCountry": settingsMap.STORE_COUNTRY || "DE"
               },
               "description": "HLG Hausgeräte - Ihr Fachhändler für Haushaltsgeräte, Küchenmaschinen, Kaffeemaschinen und Unterhaltungselektronik."

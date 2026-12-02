@@ -32,7 +32,7 @@ export default function CookieConsent() {
   if (!showBanner) return null;
 
   return (
-    <div 
+    <div
       role="dialog"
       aria-live="polite"
       aria-label={t('title')}
@@ -66,8 +66,8 @@ export default function CookieConsent() {
       </p>
 
       <div className="mt-2">
-        <Link 
-          href="/datenschutz" 
+        <Link
+          href="/datenschutzrichtlinie"
           className="inline-flex items-center gap-1 text-[11px] font-semibold text-stone-500 hover:text-[#107b46] underline transition-colors"
         >
           <span>{t('privacy_policy')}</span>

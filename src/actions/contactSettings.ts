@@ -23,7 +23,7 @@ export async function getContactSettings() {
     }
   });
 
-  const settingsMap = settings.reduce((acc: any, setting) => {
+  const settingsMap = settings.reduce<Record<string, string>>((acc, setting) => {
     acc[setting.key] = setting.value;
     return acc;
   }, {});
@@ -42,7 +42,7 @@ export async function getContactSettings() {
     title: settingsMap.CONTACT_TITLE !== undefined ? settingsMap.CONTACT_TITLE : 'Kontakt & Impressum',
     slug: settingsMap.CONTACT_SLUG !== undefined ? settingsMap.CONTACT_SLUG : 'kontakt',
     text: settingsMap.CONTACT_TEXT !== undefined ? settingsMap.CONTACT_TEXT : '',
-    address: settingsMap.CONTACT_ADDRESS !== undefined ? settingsMap.CONTACT_ADDRESS : 'Borseler Chaussee 123, 22453 Hamburg, Deutschland',
+    address: settingsMap.CONTACT_ADDRESS !== undefined ? settingsMap.CONTACT_ADDRESS : 'Brockhäger Str. 15, 33330 Gütersloh, Deutschland',
     phone: settingsMap.CONTACT_PHONE !== undefined ? settingsMap.CONTACT_PHONE : '',
     emailDisplay: settingsMap.CONTACT_EMAIL_DISPLAY !== undefined ? settingsMap.CONTACT_EMAIL_DISPLAY : 'info@hlghausgeraete.de',
     formRecipient: isAdmin ? (settingsMap.CONTACT_FORM_RECIPIENT || defaultEmail) : '',
@@ -89,7 +89,7 @@ export async function updateContactSettings(data: {
     revalidatePath('/admin/pages/contact');
     
     return { success: true };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Error updating contact settings:', error);
     return { error: 'Failed to update contact settings' };
   }

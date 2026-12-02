@@ -108,6 +108,26 @@ const nextConfig: NextConfig = {
         destination: '/blog',
         permanent: true,
       },
+      {
+        source: '/lieferzeiten',
+        destination: '/versandrichtlinien',
+        permanent: true,
+      },
+      {
+        source: '/zahlungsinformationen',
+        destination: '/zahlungpolitik',
+        permanent: true,
+      },
+      {
+        source: '/datenschutz',
+        destination: '/datenschutzrichtlinie',
+        permanent: true,
+      },
+      {
+        source: '/nutzungsbedingungen',
+        destination: '/nutzungsbedingungen-der-website',
+        permanent: true,
+      },
 
       {
         source: '/wp-content/:path*',

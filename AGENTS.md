@@ -80,4 +80,3 @@ L'ensemble des règles suivantes est destiné aux agents IA et aux développeurs
 - Vérifier périodiquement l'onglet **Usage** sur Vercel et le tableau de bord de la base de données pour identifier rapidement toute anomalie ou régression introduite dans le code.
 
 
-

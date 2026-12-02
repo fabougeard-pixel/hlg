@@ -284,7 +284,7 @@ export default function MobileSidebar({
 
   const displayAddress = !isPlaceholderOrGenericAddress(contactAddress)
     ? contactAddress.trim()
-    : 'Borsteler Chaussee 151, 22453 Hamburg, DEUTSCHLAND';
+    : 'Brockhäger Str. 15, 33330 Gütersloh, Deutschland';
 
   const displayEmail = !isPlaceholderEmail(contactEmail)
     ? contactEmail.trim()

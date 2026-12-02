@@ -35,9 +35,9 @@ export async function generateInvoicePDF(order: any): Promise<Buffer> {
   let logoBuffer: Buffer | null = null;
   let storeName = 'HLG Hausgeräte';
   const companyName = 'HLG Hausgeräte GmbH';
-  let companyAddress = 'Borseler Chaussee 123, 22453 Hamburg, Deutschland';
+  let companyAddress = 'Brockhäger Str. 15, 33330 Gütersloh, Deutschland';
   let companyEmail = 'info@hlg-hausgeraete.de';
-  
+
   // Robust local logo detection (HLG Hausgeräte logo located in workspace root and public folder)
   const candidatePaths = [
     path.join(process.cwd(), 'LOGO-HLG-HAUSGERAETE.png'),
@@ -51,7 +51,7 @@ export async function generateInvoicePDF(order: any): Promise<Buffer> {
         logoBuffer = fs.readFileSync(p);
         break;
       }
-    } catch {}
+    } catch { }
   }
 
   try {
@@ -72,7 +72,7 @@ export async function generateInvoicePDF(order: any): Promise<Buffer> {
       }
     });
     const sMap = settingsDb.reduce((acc, s) => ({ ...acc, [s.key]: s.value }), {} as Record<string, string>);
-    
+
     if (sMap.STORE_NAME) storeName = sMap.STORE_NAME;
     else if (sMap.NEXT_PUBLIC_STORE_NAME) storeName = sMap.NEXT_PUBLIC_STORE_NAME;
 
@@ -335,7 +335,7 @@ function generateInvoiceTable(
   doc.font('Helvetica').fontSize(9).fillColor('#334155');
 
   let position = invoiceTableTop + 26;
-  
+
   if (order.orderItems && order.orderItems.length > 0) {
     for (let i = 0; i < order.orderItems.length; i++) {
       const item = order.orderItems[i];

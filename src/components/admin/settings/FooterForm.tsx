@@ -18,7 +18,7 @@ export default function FooterForm({ initialSettings }: { initialSettings: Recor
   const [footerShowEmail, setFooterShowEmail] = useState(initialSettings.FOOTER_SHOW_EMAIL !== 'false');
   const [footerShowPhone, setFooterShowPhone] = useState(initialSettings.FOOTER_SHOW_PHONE !== 'false');
   
-  const [footerAddress, setFooterAddress] = useState(initialSettings.FOOTER_ADDRESS_1 ?? '2972 Westheimer Rd. Illinois 85486');
+  const [footerAddress, setFooterAddress] = useState(initialSettings.FOOTER_ADDRESS_1 ?? 'Brockhäger Str. 15, 33330 Gütersloh, Deutschland');
   const [footerSupportEmail, setFooterSupportEmail] = useState(initialSettings.FOOTER_SUPPORT_EMAIL ?? initialSettings.HEADER_SUPPORT_EMAIL ?? 'support@mystore.com');
   const [footerSupportPhone, setFooterSupportPhone] = useState(initialSettings.FOOTER_SUPPORT_PHONE ?? initialSettings.HEADER_SUPPORT_PHONE ?? '+08 9229 8228');
 
@@ -34,8 +34,45 @@ export default function FooterForm({ initialSettings }: { initialSettings: Recor
   const [footerColumns, setFooterColumns] = useState<{title: string, links: {label: string, url: string}[]}[]>(() => {
     try {
       return initialSettings.FOOTER_COLUMNS ? JSON.parse(initialSettings.FOOTER_COLUMNS) : [
-        { title: 'Contact Us', links: [{ label: 'About Us', url: '/about' }, { label: 'Contact Us', url: '/contact' }] },
-        { title: 'Account', links: [{ label: 'Shop', url: '/shop' }, { label: 'Checkout', url: '/checkout' }] }
+        {
+          title: 'Rechtliche Links',
+          links: [
+            { label: 'AGB', url: '/agb' },
+            { label: 'Über uns', url: '/ueber-uns' },
+            { label: 'Impressum', url: '/impressum' },
+            { label: 'Lieferzeiten', url: '/versandrichtlinien' },
+            { label: 'Zahlungsinfos', url: '/zahlungpolitik' },
+            { label: 'Rückgabe- und Widerrufsbelehrung', url: '/rueckgabe-und-erstattung' },
+            { label: 'Kontakt', url: '/kontakt' },
+          ],
+        },
+        {
+          title: 'Konto',
+          links: [
+            { label: 'Mein Konto', url: '/account' },
+            { label: 'Warenkorb', url: '/cart' },
+            { label: 'Meine Bestellungen', url: '/account/orders' },
+            { label: 'Checkout', url: '/checkout' },
+            { label: 'Vergleiche', url: '/compare' },
+            { label: 'Wunschliste', url: '/wishlist' },
+            { label: 'Datenschutzrichtlinie', url: '/datenschutzrichtlinie' },
+            { label: 'Nutzungsbedingungen der Website', url: '/nutzungsbedingungen-der-website' },
+          ],
+        },
+        {
+          title: 'Alle Kategorien',
+          links: [
+            { label: 'Gaming', url: '/shop?category=gaming' },
+            { label: 'Geschirrspüler', url: '/shop?category=geschirrspueler-grosse-haushaltsgeraete' },
+            { label: 'Herde', url: '/shop?category=herde' },
+            { label: 'Kaffeemaschinen', url: '/shop?category=kaffeemaschinen' },
+            { label: 'Küchenmaschinen', url: '/shop?category=kuechenmaschinen' },
+            { label: 'Kühlen & Gefrieren', url: '/shop?category=kuehlen-gefrieren' },
+            { label: 'Staubsauger & Reiniger', url: '/shop?category=staubsauger-reiniger' },
+            { label: 'Waschmaschinen', url: '/shop?category=waschmaschinen' },
+            { label: 'Waschtrockner', url: '/shop?category=waschtrockner' },
+          ],
+        },
       ];
     } catch {
       return [];
