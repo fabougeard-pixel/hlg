@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
   try {
-    // SECURITY: always require the secret (Vercel Cron sends it automatically).
+    // SECURITY: always require the secret (Vercel Cron / Netlify Scheduled Function).
     // If CRON_SECRET is not configured, the endpoint is disabled.
     const authHeader = request.headers.get('authorization') || '';
     const expectedHeader = process.env.CRON_SECRET ? `Bearer ${process.env.CRON_SECRET}` : '';
@@ -75,7 +75,7 @@ export async function GET(request: Request) {
       success: true,
       message: `Successfully sent ${processedCount} review requests.`
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Error processing review requests:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }

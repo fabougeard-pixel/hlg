@@ -22,11 +22,13 @@ export async function middleware(request: NextRequest) {
 
   // 1. Rate Limiting Check (Protection anti-DDoS / Brute force sur routes publiques)
   if (ratelimit && !isAdminRoute && !isPrefetch) {
-    // Prefer trusted Vercel/proxy headers before generic x-forwarded-for
+    // Prefer trusted Netlify/Vercel/proxy headers before generic x-forwarded-for
+    const netlifyIp = request.headers.get('x-nf-client-connection-ip');
     const vercelForwarded = request.headers.get('x-vercel-forwarded-for');
     const realIp = request.headers.get('x-real-ip');
     const forwardedFor = request.headers.get('x-forwarded-for');
     const ip =
+      (netlifyIp ? netlifyIp.trim() : '') ||
       (vercelForwarded ? vercelForwarded.split(',')[0].trim() : '') ||
       (realIp ? realIp.trim() : '') ||
       (forwardedFor ? forwardedFor.split(',')[0].trim() : '') ||

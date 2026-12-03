@@ -105,7 +105,12 @@ export async function checkRateLimit(
 export async function getClientIp(): Promise<string> {
   try {
     const headerList = await headers();
-    // Prefer trusted proxy headers set by Vercel / edge before generic x-forwarded-for
+    // Prefer trusted Netlify / Vercel / proxy headers before generic x-forwarded-for
+    const netlifyIp = headerList.get('x-nf-client-connection-ip');
+    if (netlifyIp) {
+      const clientIp = netlifyIp.trim();
+      if (clientIp) return clientIp;
+    }
     const vercelForwarded = headerList.get('x-vercel-forwarded-for');
     if (vercelForwarded) {
       const clientIp = vercelForwarded.split(',')[0].trim();
