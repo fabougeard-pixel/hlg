@@ -139,7 +139,9 @@ a {
   scrollbar-width: none;
 }
 
-/* Masquer le badge Powered by Netlify */
-#nl-badge-frame {
+/* Masquer complètement le badge Netlify */
+iframe#nl-badge-frame {
   display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
