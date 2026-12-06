@@ -139,9 +139,21 @@ a {
   scrollbar-width: none;
 }
 
-/* Masquer complètement le badge Netlify */
-iframe#nl-badge-frame {
+/* Hide Netlify injected badge, drawer and feedback widgets */
+iframe[src*="netlify"],
+iframe[id*="netlify"],
+iframe[title*="Netlify" i],
+div[id*="netlify"],
+div[class*="netlify-badge"],
+#netlify-badge,
+.netlify-badge,
+[data-netlify-deploy-id],
+#netlify-drawer {
   display: none !important;
   visibility: hidden !important;
+  opacity: 0 !important;
   pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  clip: rect(0, 0, 0, 0) !important;
 }
