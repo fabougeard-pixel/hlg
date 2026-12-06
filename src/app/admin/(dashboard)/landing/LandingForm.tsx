@@ -194,7 +194,7 @@ export default function LandingForm({
           : type === 'CategoryOverview'
             ? 'Sortiment im Überblick'
             : type === 'BrandShowcase'
-              ? 'Marken & HLG Garantien'
+              ? 'Marken & HH Garantien'
               : `Neue Sektion (${type})`,
       enabled: true,
       settings: {}
@@ -356,7 +356,7 @@ export default function LandingForm({
             <span>{section.name}</span>
           </div>
           <p className="leading-relaxed text-stone-600">
-            Diese HLG Hausgeräte Sektion ist live geschaltet und synchronisiert sich automatisch mit Ihrem Katalog und Ihren Angeboten.
+            Diese HH Hausgeräte Sektion ist live geschaltet und synchronisiert sich automatisch mit Ihrem Katalog und Ihren Angeboten.
           </p>
           <div className="p-3 bg-white border border-stone-200 rounded-lg space-y-2">
             <div className="flex items-center justify-between">
@@ -440,9 +440,9 @@ export default function LandingForm({
                   type="button"
                   onClick={() => setSections(DEFAULT_SECTIONS)}
                   className="text-[10px] text-[#107b46] hover:underline font-bold cursor-pointer"
-                  title="HLG Standard-Sektionen wiederherstellen"
+                  title="HH Standard-Sektionen wiederherstellen"
                 >
-                  🔄 HLG Layout laden
+                  🔄 HH Layout laden
                 </button>
               </div>
 

@@ -9,7 +9,7 @@ import { Metadata } from 'next';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Ratgeber & Blog | HLG Hausgeräte',
+  title: 'Ratgeber & Blog | HH Hausgeräte',
   description: 'Praktische Tipps, Produktvergleiche und Experten-Ratgeber rund um moderne Haushaltsgeräte, Küchenausstattung und Energieeffizienz.',
   alternates: {
     canonical: '/blog',

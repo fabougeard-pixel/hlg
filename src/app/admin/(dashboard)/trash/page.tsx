@@ -6,7 +6,7 @@ import { getTrashedProducts, getTrashedMedia } from '@/actions/trash';
 export async function generateMetadata() {
   const t = await getTranslations('AdminTrash');
   return {
-    title: `${t('title')} | HLG Hausgeräte Admin`,
+    title: `${t('title')} | HH Hausgeräte Admin`,
   };
 }
 

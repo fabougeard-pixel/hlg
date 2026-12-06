@@ -8,7 +8,7 @@ export default function NavigationForm({ initialSettings }: { initialSettings: R
   const tSettings = useTranslations('AdminSettings');
   const router = useRouter();
   
-  const [mobileAboutTitle, setMobileAboutTitle] = useState(initialSettings.MOBILE_ABOUT_TITLE || 'HLG Hausgeräte');
+  const [mobileAboutTitle, setMobileAboutTitle] = useState(initialSettings.MOBILE_ABOUT_TITLE || 'HH Hausgeräte');
   const [mobileAboutDesc, setMobileAboutDesc] = useState(initialSettings.MOBILE_ABOUT_DESC || 'Ihr Fachhändler für hochwertige Haushaltsgeräte.');
   const [mobileContactAddress, setMobileContactAddress] = useState(initialSettings.MOBILE_CONTACT_ADDRESS ?? (initialSettings.FOOTER_ADDRESS_1 || ''));
   const [mobileContactPhone, setMobileContactPhone] = useState(initialSettings.MOBILE_CONTACT_PHONE ?? (initialSettings.FOOTER_SUPPORT_PHONE || ''));

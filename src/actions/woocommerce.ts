@@ -114,7 +114,7 @@ function extractRankMathSEO(
     meta?: any;
     meta_data?: any[];
   },
-  storeName: string = 'HLG Hausgeräte'
+  storeName: string = 'HH Hausgeräte'
 ) {
   let rawTitle: string | null = null;
   let rawDesc: string | null = null;
@@ -1387,7 +1387,7 @@ export async function importWordPressPages(
         const seo = extractRankMathSEO(
           wpPage.meta_data || wpPage.meta,
           wpPage,
-          'HLG Hausgeräte'
+          'HH Hausgeräte'
         );
 
         await prisma.page.upsert({
@@ -1397,7 +1397,7 @@ export async function importWordPressPages(
             desktopContent: content,
             mobileContent: content,
             isPublished: wpPage.status === 'publish',
-            metaTitle: seo.metaTitle || (title ? `${title} | HLG Hausgeräte` : null),
+            metaTitle: seo.metaTitle || (title ? `${title} | HH Hausgeräte` : null),
             metaDescription: seo.metaDescription || (excerpt ? excerpt.slice(0, 160) : null),
             metaKeywords: seo.metaKeywords || null
           },
@@ -1407,7 +1407,7 @@ export async function importWordPressPages(
             desktopContent: content,
             mobileContent: content,
             isPublished: wpPage.status === 'publish',
-            metaTitle: seo.metaTitle || (title ? `${title} | HLG Hausgeräte` : null),
+            metaTitle: seo.metaTitle || (title ? `${title} | HH Hausgeräte` : null),
             metaDescription: seo.metaDescription || (excerpt ? excerpt.slice(0, 160) : null),
             metaKeywords: seo.metaKeywords || null
           }
@@ -1520,7 +1520,7 @@ export async function importWordPressArticles(
         const seo = extractRankMathSEO(
           wpPost.meta_data || wpPost.meta,
           wpPost,
-          'HLG Hausgeräte'
+          'HH Hausgeräte'
         );
 
         await prisma.article.upsert({
@@ -1532,9 +1532,9 @@ export async function importWordPressArticles(
             image: imageUrl,
             category: categoryName || 'Ratgeber',
             tags: tags,
-            authorName: authorName || 'HLG Redaktion',
+            authorName: authorName || 'HH Redaktion',
             isPublished: wpPost.status === 'publish',
-            metaTitle: seo.metaTitle || (title ? `${title} | HLG Hausgeräte` : null),
+            metaTitle: seo.metaTitle || (title ? `${title} | HH Hausgeräte` : null),
             metaDescription: seo.metaDescription || (excerpt ? excerpt.slice(0, 160) : null),
             metaKeywords: seo.metaKeywords || null
           },
@@ -1546,9 +1546,9 @@ export async function importWordPressArticles(
             image: imageUrl,
             category: categoryName || 'Ratgeber',
             tags: tags,
-            authorName: authorName || 'HLG Redaktion',
+            authorName: authorName || 'HH Redaktion',
             isPublished: wpPost.status === 'publish',
-            metaTitle: seo.metaTitle || (title ? `${title} | HLG Hausgeräte` : null),
+            metaTitle: seo.metaTitle || (title ? `${title} | HH Hausgeräte` : null),
             metaDescription: seo.metaDescription || (excerpt ? excerpt.slice(0, 160) : null),
             metaKeywords: seo.metaKeywords || null
           }
@@ -1846,7 +1846,7 @@ export async function syncWooCommerceRankMathSEO(
         const remotePages = await pageResponse.json();
         if (Array.isArray(remotePages)) {
           for (const wpPage of remotePages) {
-            const pageSeo = extractRankMathSEO(wpPage.meta_data || wpPage.meta, wpPage, 'HLG Hausgeräte');
+            const pageSeo = extractRankMathSEO(wpPage.meta_data || wpPage.meta, wpPage, 'HH Hausgeräte');
             const cleanSlug = wpPage.slug;
             const existingPage = await prisma.page.findUnique({ where: { slug: cleanSlug } });
             if (existingPage && (pageSeo.metaTitle || pageSeo.metaDescription || pageSeo.metaKeywords)) {
@@ -1878,7 +1878,7 @@ export async function syncWooCommerceRankMathSEO(
         const remotePosts = await postResponse.json();
         if (Array.isArray(remotePosts)) {
           for (const wpPost of remotePosts) {
-            const postSeo = extractRankMathSEO(wpPost.meta_data || wpPost.meta, wpPost, 'HLG Hausgeräte');
+            const postSeo = extractRankMathSEO(wpPost.meta_data || wpPost.meta, wpPost, 'HH Hausgeräte');
             const cleanSlug = wpPost.slug;
             const existingArticle = await prisma.article.findUnique({ where: { slug: cleanSlug } });
             if (existingArticle && (postSeo.metaTitle || postSeo.metaDescription || postSeo.metaKeywords)) {

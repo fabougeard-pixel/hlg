@@ -3,7 +3,7 @@ import { getSettings } from '@/actions/settings';
 import NavigationForm from '@/components/admin/settings/NavigationForm';
 
 export const metadata = {
-  title: 'Navigation menu Settings | HLG Hausgeräte Admin',
+  title: 'Navigation menu Settings | HH Hausgeräte Admin',
 };
 
 export default async function NavigationSettingsPage() {

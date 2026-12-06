@@ -55,7 +55,7 @@ export async function GET(request: Request) {
     });
     const rMap = receiverSettings.reduce((acc, s) => ({ ...acc, [s.key]: s.value }), {} as Record<string, string>);
     const receiverEmail = rMap.CONTACT_RECEIVER_EMAIL || rMap.CONTACT_FORM_RECIPIENT || process.env.ADMIN_EMAIL || 'info@hlghausgeraete.de';
-    const storeName = process.env.NEXT_PUBLIC_STORE_NAME || 'HLG Hausgeräte';
+    const storeName = process.env.NEXT_PUBLIC_STORE_NAME || 'HH Hausgeräte';
 
     // 1. Persist confirmed subscriber in Setting table (idempotent check)
     let isNewSubscriber = true;
@@ -103,7 +103,7 @@ export async function GET(request: Request) {
       // 3. Send notification to admin email in German
       await sendEmail({
         to: receiverEmail,
-        subject: sanitizeEmailHeader(`[HLG HAUSGERÄTE]: Newsletter-Anmeldung bestätigt: ${email}`),
+        subject: sanitizeEmailHeader(`[HH HAUSGERÄTE]: Newsletter-Anmeldung bestätigt: ${email}`),
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #1e293b; line-height: 1.5; padding: 20px;">
             <h1 style="font-size: 20px; color: #107b46; margin-top: 0; margin-bottom: 15px;">📬 Neue Newsletter-Anmeldung</h1>

@@ -55,7 +55,7 @@ export default async function HeatingGuideBlogs() {
         <div className="flex items-end justify-between gap-3 mb-6 sm:mb-8">
           <div className="min-w-0">
             <span className="text-[#107b46] font-bold text-xs uppercase tracking-wider block">
-              HLG Magazin &amp; Ratgeber
+              HH Magazin &amp; Ratgeber
             </span>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-stone-900 tracking-tight leading-tight">
               Tipps &amp; Kaufberatung für Ihr Zuhause

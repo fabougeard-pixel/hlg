@@ -1,6 +1,6 @@
 {
   "Frontend": {
-    "welcome": "Willkommen bei HLG Hausgeräte",
+    "welcome": "Willkommen bei HH Hausgeräte",
     "shop": "Jetzt einkaufen",
     "cart": "Ihr Warenkorb"
   },
@@ -442,7 +442,7 @@
     "newsletter_placeholder": "Geben Sie Ihre E-Mail-Adresse ein...",
     "call_us": "Rufen Sie uns jetzt an",
     "email": "E-Mail",
-    "copyright": "© 2026 HLG Hausgeräte. Alle Rechte vorbehalten."
+    "copyright": "© 2026 HH Hausgeräte. Alle Rechte vorbehalten."
   },
   "Messages": {
     "success": "Aktion erfolgreich",
@@ -582,7 +582,7 @@
     "logging_in": "Einloggen..."
   },
   "AdminLayout": {
-    "title": "HLG Hausgeräte Admin",
+    "title": "HH Hausgeräte Admin",
     "dashboard": "Dashboard",
     "products": "Produkte",
     "categories": "Kategorien",

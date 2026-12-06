@@ -288,7 +288,7 @@ export default function MobileSidebar({
 
   const displayEmail = !isPlaceholderEmail(contactEmail)
     ? contactEmail.trim()
-    : 'info@hlg-hausgeraete.de';
+    : 'info@hlghausgeraete.de';
 
   const triggerCart = () => {
     onClose();
@@ -383,7 +383,7 @@ export default function MobileSidebar({
             <div className="w-14 h-28 flex items-center justify-center overflow-hidden pb-2">
               <Image
                 src={logoImage}
-                alt="HLG HAUSGERÄTE"
+                alt="HH HAUSGERÄTE"
                 width={140}
                 height={39}
                 className="-rotate-90 max-w-none w-24 h-auto object-contain select-none"

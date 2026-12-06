@@ -571,7 +571,7 @@ export const CATEGORY_PRESET_DEFAULTS: Record<CategorySectionPreset, CategorySec
     showBanner: false,
     bannerPosition: 'left',
     bannerImage: '/images/hero-appliances.jpg',
-    bannerBadge: 'HLG Auswahl',
+    bannerBadge: 'HH Auswahl',
     bannerTitle: 'Top Marken zum Bestpreis',
     bannerCtaText: 'Jetzt entdecken',
     bannerCtaUrl: '/shop',
@@ -683,14 +683,14 @@ export const DEFAULT_HLG_SECTIONS: SectionConfig[] = [
   { id: 'sec_hero', type: 'Hero', name: 'Hero Banner & Kategorien', enabled: true, settings: {} },
   { id: 'sec_deals', type: 'AktuelleAngebote', name: 'Aktuelle Angebote & Bestseller', enabled: true, settings: {} },
   ...createSplitCategorySections(true),
-  { id: 'sec_brands', type: 'BrandShowcase', name: 'Marken & HLG Garantien', enabled: true, settings: {} },
+  { id: 'sec_brands', type: 'BrandShowcase', name: 'Marken & HH Garantien', enabled: true, settings: {} },
   { id: 'sec_trust', type: 'TrustBar', name: 'Vertrauensgarantien (TrustBar)', enabled: true, settings: {} },
   {
     id: 'sec_blogs',
     type: 'HeatingGuideBlogs',
-    name: 'HLG Magazin & Ratgeber',
+    name: 'HH Magazin & Ratgeber',
     enabled: true,
-    settings: { title: 'HLG Magazin & Ratgeber' },
+    settings: { title: 'HH Magazin & Ratgeber' },
   },
   { id: 'sec_newsletter', type: 'Newsletter', name: 'Newsletter Registrierung', enabled: true, settings: {} },
 ];
@@ -872,13 +872,13 @@ export const DEFAULT_BRAND_SERVICE_PERKS: ServicePerkItem[] = [
 
 export const DEFAULT_BRAND_SHOWCASE_SETTINGS = {
   eyebrow: 'Geprüfte Markenqualität',
-  title: 'Führende Hersteller bei HLG Hausgeräte',
+  title: 'Führende Hersteller bei HH Hausgeräte',
   description:
     'Entdecken Sie innovative Spitzengeräte weltbekannter Qualitätshersteller mit voller Herstellergarantie.',
   sourceMode: 'AUTO' as const,
   maxBrands: 12,
   brands: DEFAULT_BRAND_SHOWCASE_ITEMS.slice(0, 12),
-  serviceEyebrow: 'Der HLG Vorteil',
+  serviceEyebrow: 'Der HH Vorteil',
   serviceTitle: 'Unser Rundum-Sorglos-Service für Großgeräte',
   servicePerks: DEFAULT_BRAND_SERVICE_PERKS,
 };

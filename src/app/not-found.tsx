@@ -3,7 +3,7 @@ import prisma from '@/lib/prisma';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Seite nicht gefunden (404) | HLG Hausgeräte',
+  title: 'Seite nicht gefunden (404) | HH Hausgeräte',
   description: 'Die von Ihnen gesuchte Seite existiert leider nicht oder wurde verschoben.',
   robots: {
     index: false,

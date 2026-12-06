@@ -3,7 +3,7 @@ import { getSettings } from '@/actions/settings';
 import LanguageForm from '@/components/admin/settings/LanguageForm';
 
 export const metadata = {
-  title: 'Language Settings | HLG Hausgeräte Admin',
+  title: 'Language Settings | HH Hausgeräte Admin',
 };
 
 export default async function LanguageSettingsPage() {

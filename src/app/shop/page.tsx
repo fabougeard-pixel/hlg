@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { getCachedSettings, getCachedShopFilterData, PRODUCT_CARD_SELECT } from '@/lib/cache';
 
-const storeName = process.env.NEXT_PUBLIC_STORE_NAME || "HLG Hausgeräte";
+const storeName = process.env.NEXT_PUBLIC_STORE_NAME || "HH Hausgeräte";
 
 const isUuid = (str: string) =>
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(str);
@@ -19,7 +19,7 @@ export async function generateMetadata({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
   const params = await searchParams;
-  const storeName = process.env.NEXT_PUBLIC_STORE_NAME || "HLG Hausgeräte";
+  const storeName = process.env.NEXT_PUBLIC_STORE_NAME || "HH Hausgeräte";
 
   // Extract category
   const categoryParams = params.category;
@@ -49,7 +49,7 @@ export async function generateMetadata({
 
   return {
     title: `Shop | ${storeName}`,
-    description: 'Entdecken Sie hochwertige Haushaltsgeräte bei HLG Hausgeräte: Waschmaschinen, Geschirrspüler, Kaffeemaschinen, Kühlschränke und Herde zu besten Preisen.',
+    description: 'Entdecken Sie hochwertige Haushaltsgeräte bei HH Hausgeräte: Waschmaschinen, Geschirrspüler, Kaffeemaschinen, Kühlschränke und Herde zu besten Preisen.',
     alternates: {
       canonical: '/shop',
     },

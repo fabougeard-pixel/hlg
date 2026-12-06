@@ -1,8 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
 import PDFDocument from 'pdfkit';
 import prisma from '@/lib/prisma';
-import fs from 'fs';
-import path from 'path';
 
 // Format currency according to German locale (de-DE)
 const formatPrice = (price: number) => {
@@ -33,26 +31,10 @@ const formatPaymentMethod = (method: string) => {
 
 export async function generateInvoicePDF(order: any): Promise<Buffer> {
   let logoBuffer: Buffer | null = null;
-  let storeName = 'HLG Hausgeräte';
-  const companyName = 'HLG Hausgeräte GmbH';
+  let storeName = process.env.NEXT_PUBLIC_STORE_NAME || 'HH Hausgeräte';
+  const companyName = 'HH Hausgeräte UG';
   let companyAddress = 'Brockhäger Str. 15, 33330 Gütersloh, Deutschland';
-  let companyEmail = 'info@hlg-hausgeraete.de';
-
-  // Robust local logo detection (HLG Hausgeräte logo located in workspace root and public folder)
-  const candidatePaths = [
-    path.join(process.cwd(), 'LOGO-HLG-HAUSGERAETE.png'),
-    path.join(process.cwd(), 'public', 'LOGO-HLG-HAUSGERAETE.png'),
-    path.join(process.cwd(), 'public', 'logo.png'),
-    path.join(process.cwd(), 'public', 'logo.jpg')
-  ];
-  for (const p of candidatePaths) {
-    try {
-      if (fs.existsSync(/*turbopackIgnore: true*/ p)) {
-        logoBuffer = fs.readFileSync(/*turbopackIgnore: true*/ p);
-        break;
-      }
-    } catch { }
-  }
+  let companyEmail = 'info@hlghausgeraete.de';
 
   try {
     const settingsDb = await prisma.setting.findMany({
@@ -82,22 +64,24 @@ export async function generateInvoicePDF(order: any): Promise<Buffer> {
     if (sMap.CONTACT_EMAIL_DISPLAY) companyEmail = sMap.CONTACT_EMAIL_DISPLAY;
     else if (sMap.FOOTER_SUPPORT_EMAIL) companyEmail = sMap.FOOTER_SUPPORT_EMAIL;
 
-    // Remote logo attempt only if local logo was not found
-    if (!logoBuffer) {
-      const logoSetting = sMap['HEADER_LOGO_IMAGE'] || sMap['STYLE2_LOGO'];
-      if (logoSetting && /^https?:\/\//i.test(logoSetting)) {
-        try {
-          const res = await fetch(logoSetting);
-          if (res.ok) {
-            const ab = await res.arrayBuffer();
-            logoBuffer = Buffer.from(ab);
+    const logoSetting = sMap['HEADER_LOGO_IMAGE'] || sMap['STYLE2_LOGO'];
+    if (logoSetting && /^https?:\/\//i.test(logoSetting)) {
+      try {
+        const res = await fetch(logoSetting);
+        if (res.ok) {
+          const contentType = (res.headers.get('content-type') || '').toLowerCase();
+          const buf = Buffer.from(await res.arrayBuffer());
+          const isPng = buf.length >= 4 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+          const isJpeg = buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+          if ((isPng || isJpeg) && (contentType.includes('png') || contentType.includes('jpeg') || contentType.includes('jpg') || !contentType)) {
+            logoBuffer = buf;
           }
-        } catch (err) {
-          console.warn('Failed to fetch remote logo for PDF invoice:', err);
         }
+      } catch (err) {
+        console.warn('Failed to fetch remote logo for PDF invoice:', err);
       }
     }
-  } catch (e) {
+  } catch {
     // ignore
   }
 
@@ -159,7 +143,7 @@ export async function generateInvoicePDF(order: any): Promise<Buffer> {
         customerAddress
       );
       generateInvoiceTable(doc, order, shippingCost, shippingMethodName);
-      generateFooter(doc, companyEmail);
+      generateFooter(doc, storeName, companyEmail);
 
       doc.end();
     } catch (err) {
@@ -253,7 +237,7 @@ function generateCustomerInformation(
     .text('Rechnung Nr.:', 50, customerInformationTop)
     .font('Helvetica-Bold')
     .fillColor('#1e293b')
-    .text(`HLG-${order.id.slice(-6).toUpperCase()}`, 150, customerInformationTop)
+    .text(`HH-${order.id.slice(-6).toUpperCase()}`, 150, customerInformationTop)
 
     .font('Helvetica')
     .fillColor('#64748b')
@@ -396,13 +380,13 @@ function generateInvoiceTable(
   doc.font('Helvetica');
 }
 
-function generateFooter(doc: typeof PDFDocument, companyEmail: string) {
+function generateFooter(doc: typeof PDFDocument, storeName: string, companyEmail: string) {
   doc
     .fontSize(9)
     .font('Helvetica-Bold')
     .fillColor('#1e293b')
     .text(
-      'Vielen Dank für Ihren Einkauf und Ihr Vertrauen in HLG Hausgeräte!',
+      `Vielen Dank für Ihren Einkauf und Ihr Vertrauen in ${storeName}!`,
       50,
       695,
       { align: 'center', width: 500 }

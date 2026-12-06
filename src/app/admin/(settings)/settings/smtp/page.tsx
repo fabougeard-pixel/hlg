@@ -3,7 +3,7 @@ import { getSettings } from '@/actions/settings';
 import SmtpForm from '@/components/admin/settings/SmtpForm';
 
 export const metadata = {
-  title: 'Email server (SMTP) Settings | HLG Hausgeräte Admin',
+  title: 'Email server (SMTP) Settings | HH Hausgeräte Admin',
 };
 
 export default async function SmtpSettingsPage() {

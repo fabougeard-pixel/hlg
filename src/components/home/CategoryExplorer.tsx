@@ -50,7 +50,7 @@ export default function CategoryExplorer({ categories }: CategoryExplorerProps) 
     <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex items-end justify-between gap-3 mb-6 sm:mb-8">
         <div className="min-w-0">
-          <span className="text-[#107b46] font-bold text-[11px] sm:text-xs uppercase tracking-wider block">HLG Sortiment</span>
+          <span className="text-[#107b46] font-bold text-[11px] sm:text-xs uppercase tracking-wider block">HH Sortiment</span>
           <h2 className="text-[17px] sm:text-2xl lg:text-3xl font-extrabold text-stone-900 tracking-tight leading-tight">Beliebte Kategorien entdecken</h2>
         </div>
         <Link 

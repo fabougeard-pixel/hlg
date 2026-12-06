@@ -26,7 +26,7 @@ export default async function AccountDashboard() {
             Hallo, <span className="text-[#107b46]">{username}</span>!
           </h2>
           <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
-            Willkommen in Ihrem persönlichen Kundenbereich bei HLG Hausgeräte.
+            Willkommen in Ihrem persönlichen Kundenbereich bei HH Hausgeräte.
           </p>
         </div>
         <div className="text-xs">

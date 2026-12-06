@@ -3,7 +3,7 @@ import { getSettings } from '@/actions/settings';
 import RegionalForm from '@/components/admin/settings/RegionalForm';
 
 export const metadata = {
-  title: 'Regional and Currency Settings | HLG Hausgeräte Admin',
+  title: 'Regional and Currency Settings | HH Hausgeräte Admin',
 };
 
 export default async function RegionalSettingsPage() {

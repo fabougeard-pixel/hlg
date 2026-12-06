@@ -3,7 +3,7 @@ import { getSettings } from '@/actions/settings';
 import ShippingInfoForm from '@/components/admin/settings/ShippingInfoForm';
 
 export const metadata = {
-  title: 'Product shipping info Settings | HLG Hausgeräte Admin',
+  title: 'Product shipping info Settings | HH Hausgeräte Admin',
 };
 
 export default async function ShippingInfoSettingsPage() {

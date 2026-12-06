@@ -72,7 +72,7 @@ const applianceCategoriesList = [
 ];
 
 export default function Header({
-  announcement = 'Willkommen bei HLG Hausgeräte • Kostenloser Versand ab 200 €',
+  announcement = 'Willkommen bei HH Hausgeräte • Kostenloser Versand ab 200 €',
   logoImage = '/LOGO-HLG-HAUSGERAETE.png',
   headerLogoHeight = '48',
   mobileLogoHeight = '40',
@@ -260,10 +260,10 @@ export default function Header({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
             {/* Logo */}
             <div className="flex-shrink-0 flex items-center">
-              <Link href="/" className="flex items-center group transition-transform hover:opacity-95" title="HLG Hausgeräte">
+              <Link href="/" className="flex items-center group transition-transform hover:opacity-95" title="HH Hausgeräte">
                 <Image
                   src={currentLogo}
-                  alt="HLG HAUSGERÄTE"
+                  alt="HH HAUSGERÄTE"
                   width={220}
                   height={58}
                   className="h-10 sm:h-12 w-auto object-contain brightness-105"

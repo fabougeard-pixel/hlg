@@ -3,7 +3,7 @@ import { getSettings } from '@/actions/settings';
 import TaxesForm from '@/components/admin/settings/TaxesForm';
 
 export const metadata = {
-  title: 'Taxes and VAT Settings | HLG Hausgeräte Admin',
+  title: 'Taxes and VAT Settings | HH Hausgeräte Admin',
 };
 
 export default async function TaxesSettingsPage() {

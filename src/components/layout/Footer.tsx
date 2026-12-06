@@ -55,7 +55,7 @@ function normalizeFooterUrl(url: string): string {
 
 export default function Footer({
   supportPhone = '',
-  supportEmail = 'info@hlg-hausgeraete.de',
+  supportEmail = 'info@hlghausgeraete.de',
   footerAddress1 = 'Brockhäger Str. 15, 33330 Gütersloh, Deutschland',
   footerNewsletterTitle = 'Unser Newsletter',
   footerNewsletterText = 'Erhalten Sie 10 € Rabatt, wenn Sie sich für unseren Newsletter anmelden!',

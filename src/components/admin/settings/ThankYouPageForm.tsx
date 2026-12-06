@@ -31,7 +31,7 @@ export default function ThankYouPageForm({ initialSettings }: ThankYouPageFormPr
     initialSettings.THANKYOU_INFO_DESC ||
     'Entdecke exklusive Angebote, attraktive Aktionen, Produktneuheiten und praktische Tipps rund um moderne Hausgeräte.'
   );
-  const [ctaText, setCtaText] = useState(initialSettings.THANKYOU_CTA_TEXT || 'Jetzt HLG Hausgeräte entdecken');
+  const [ctaText, setCtaText] = useState(initialSettings.THANKYOU_CTA_TEXT || 'Jetzt HH Hausgeräte entdecken');
   const [ctaLink, setCtaLink] = useState(initialSettings.THANKYOU_CTA_LINK || '/shop');
   const [footerNote, setFooterNote] = useState(initialSettings.THANKYOU_FOOTER_NOTE || 'Vielen Dank für dein Vertrauen. Wir freuen uns auf dich!');
 
@@ -344,7 +344,7 @@ export default function ThankYouPageForm({ initialSettings }: ThankYouPageFormPr
 
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center shadow-xs">
               <div className="text-xs font-extrabold tracking-[0.2em] text-slate-800 uppercase mb-2">
-                HLG HAUSGERÄTE
+                HH HAUSGERÄTE
               </div>
 
               <div className="w-9 h-9 mx-auto mb-2 rounded-full bg-emerald-50 border-2 border-emerald-500/40 flex items-center justify-center text-emerald-600">
@@ -357,7 +357,7 @@ export default function ThankYouPageForm({ initialSettings }: ThankYouPageFormPr
                 Vielen Dank für deine Anmeldung!
               </div>
               <p className="text-xs text-slate-500 mb-4">
-                Willkommen bei HLG Hausgeräte!
+                Willkommen bei HH Hausgeräte!
               </p>
 
               {/* Card */}

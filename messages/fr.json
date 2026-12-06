@@ -1,6 +1,6 @@
 {
   "Frontend": {
-    "welcome": "Bienvenue sur HLG Hausgeräte",
+    "welcome": "Bienvenue sur HH Hausgeräte",
     "shop": "Acheter",
     "cart": "Votre Panier"
   },
@@ -442,7 +442,7 @@
     "newsletter_placeholder": "Entrez votre email...",
     "call_us": "Appelez-nous",
     "email": "Email",
-    "copyright": "© 2026 HLG Hausgeräte. Tous droits réservés."
+    "copyright": "© 2026 HH Hausgeräte. Tous droits réservés."
   },
   "Messages": {
     "success": "Action réussie",
@@ -582,7 +582,7 @@
     "logging_in": "Connexion en cours..."
   },
   "AdminLayout": {
-    "title": "HLG Hausgeräte Admin",
+    "title": "HH Hausgeräte Admin",
     "dashboard": "Tableau de bord",
     "products": "Produits",
     "categories": "Catégories",

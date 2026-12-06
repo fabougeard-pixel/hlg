@@ -28,7 +28,7 @@ export default getRequestConfig(async () => {
   }
 
   // Determine locale based on scope options
-  let locale = 'de'; // default fallback for HLG Hausgeräte
+  let locale = 'de'; // default fallback for HH Hausgeräte
 
   if (translationScope === 'all') {
     locale = activeLanguage;

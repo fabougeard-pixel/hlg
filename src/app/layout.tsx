@@ -20,13 +20,13 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const storeName = process.env.NEXT_PUBLIC_STORE_NAME || "HLG Hausgeräte";
+const storeName = process.env.NEXT_PUBLIC_STORE_NAME || "HH Hausgeräte";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settingsMap = await getCachedSettings();
   const faviconUrl = settingsMap['FAVICON_IMAGE'] || '/LOGO-HLG-HAUSGERAETE.png';
   const title = settingsMap['HOME_META_TITLE'] || `${storeName} | Hochwertige Haushaltsgeräte zu besten Preisen`;
-  const description = settingsMap['HOME_META_DESCRIPTION'] || "Entdecken Sie hochwertige Haushaltsgeräte zu den besten Preisen bei HLG Hausgeräte. Waschmaschinen, Geschirrspüler, Kaffeemaschinen, Kühlschränke und mehr.";
+  const description = settingsMap['HOME_META_DESCRIPTION'] || "Entdecken Sie hochwertige Haushaltsgeräte zu den besten Preisen bei HH Hausgeräte. Waschmaschinen, Geschirrspüler, Kaffeemaschinen, Kühlschränke und mehr.";
   const ogImage = settingsMap['OG_IMAGE'] || settingsMap['HEADER_LOGO_IMAGE'] || '/LOGO-HLG-HAUSGERAETE.png';
 
   const rawGsc = (settingsMap['GOOGLE_SITE_VERIFICATION'] || '').trim();
@@ -190,10 +190,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { newCount: newProductsCount, hotCount: hotProductsCount, saleCount: saleProductsCount } = await getCachedProductCounts();
 
   const storeSettings = {
-    announcement: settingsMap.HEADER_ANNOUNCEMENT_TEXT || settingsMap.HEADER_ANNOUNCEMENT || 'Willkommen bei HLG Hausgeräte • Kostenloser Versand ab 200 € • 2 Jahre Garantie',
+    announcement: settingsMap.HEADER_ANNOUNCEMENT_TEXT || settingsMap.HEADER_ANNOUNCEMENT || 'Willkommen bei HH Hausgeräte • Kostenloser Versand ab 200 € • 2 Jahre Garantie',
     logoImage: settingsMap.HEADER_LOGO_IMAGE && settingsMap.HEADER_LOGO_IMAGE !== '/logo.png' && settingsMap.HEADER_LOGO_IMAGE !== '/logo.jpg' ? settingsMap.HEADER_LOGO_IMAGE : '/LOGO-HLG-HAUSGERAETE.png',
     supportPhone: settingsMap.FOOTER_SUPPORT_PHONE ?? settingsMap.HEADER_SUPPORT_PHONE ?? '0800 123 4567',
-    supportEmail: settingsMap.FOOTER_SUPPORT_EMAIL ?? settingsMap.HEADER_SUPPORT_EMAIL ?? 'info@hlg-hausgeraete.de',
+    supportEmail: settingsMap.FOOTER_SUPPORT_EMAIL ?? settingsMap.HEADER_SUPPORT_EMAIL ?? 'info@hlghausgeraete.de',
     menuLinks: menuLinks,
     topBarLinks: topBarLinks,
     loginText: settingsMap.LOGIN_TEXT || 'Anmelden',
@@ -207,7 +207,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     footerAddress1: settingsMap.FOOTER_ADDRESS_1 || 'Brockhäger Str. 15, 33330 Gütersloh, Deutschland',
     footerAddress2: settingsMap.FOOTER_ADDRESS_2 ?? 'Zuverlässige Lieferung direkt zu Ihnen nach Hause',
     footerLocationsTitle: settingsMap.FOOTER_LOCATIONS_TITLE || 'Liefergebiet',
-    footerNewsletterTitle: settingsMap.FOOTER_NEWSLETTER_TITLE || 'HLG Hausgeräte Newsletter',
+    footerNewsletterTitle: settingsMap.FOOTER_NEWSLETTER_TITLE || 'HH Hausgeräte Newsletter',
     footerNewsletterText: settingsMap.FOOTER_NEWSLETTER_TEXT || 'Abonnieren Sie unseren Newsletter für exklusive Angebote und Gutscheine.',
     footerNewsletterPlaceholder: settingsMap.FOOTER_NEWSLETTER_PLACEHOLDER || 'Ihre E-Mail-Adresse...',
     footerCallUsText: settingsMap.FOOTER_CALL_US_TEXT || 'Kundenservice',
@@ -218,7 +218,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     footerSocialLinkedin: settingsMap.FOOTER_SOCIAL_LINKEDIN || '#',
     footerColumns: footerColumns,
     footerLogoImage: settingsMap.FOOTER_LOGO_IMAGE || '/LOGO-HLG-HAUSGERAETE.png',
-    footerDescription: settingsMap.FOOTER_DESCRIPTION || 'HLG Hausgeräte ist Ihr zuverlässiger Fachhändler für moderne Haushaltsgeräte. Entdecken Sie erstklassige Waschmaschinen, Geschirrspüler, Herde, Kaffeemaschinen und Kühlgeräte führender Marken zu Spitzenpreisen.',
+    footerDescription: settingsMap.FOOTER_DESCRIPTION || 'HH Hausgeräte ist Ihr zuverlässiger Fachhändler für moderne Haushaltsgeräte. Entdecken Sie erstklassige Waschmaschinen, Geschirrspüler, Herde, Kaffeemaschinen und Kühlgeräte führender Marken zu Spitzenpreisen.',
     footerShowAddress: settingsMap.FOOTER_SHOW_ADDRESS !== 'false',
     footerShowEmail: settingsMap.FOOTER_SHOW_EMAIL !== 'false',
     footerShowPhone: settingsMap.FOOTER_SHOW_PHONE !== 'false',
@@ -241,7 +241,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     showNew: newProductsCount > 0,
     showHot: hotProductsCount >= 3,
     showSale: saleProductsCount > 0,
-    mobileAboutTitle: settingsMap.MOBILE_ABOUT_TITLE || 'HLG Hausgeräte',
+    mobileAboutTitle: settingsMap.MOBILE_ABOUT_TITLE || 'HH Hausgeräte',
     mobileAboutDesc: settingsMap.MOBILE_ABOUT_DESC || 'Ihre hochwertigen Haushaltsgeräte zu den besten Preisen!',
     mobileMenuLinks: (() => {
       try {
@@ -328,7 +328,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 "addressLocality": "Gütersloh",
                 "addressCountry": settingsMap.STORE_COUNTRY || "DE"
               },
-              "description": "HLG Hausgeräte - Ihr Fachhändler für Haushaltsgeräte, Küchenmaschinen, Kaffeemaschinen und Unterhaltungselektronik."
+              "description": "HH Hausgeräte - Ihr Fachhändler für Haushaltsgeräte, Küchenmaschinen, Kaffeemaschinen und Unterhaltungselektronik."
             })
           }}
         />
@@ -361,7 +361,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 {children}
                 <DeferredWidgets
                   chatEnabled={settingsMap.CHAT_ENABLED !== 'false'}
-                  chatStoreName={settingsMap.CHAT_STORE_NAME || settingsMap.STORE_NAME || 'HLG Hausgeräte'}
+                  chatStoreName={settingsMap.CHAT_STORE_NAME || settingsMap.STORE_NAME || 'HH Hausgeräte'}
                   chatStoreIcon={settingsMap.CHAT_STORE_ICON || settingsMap.HEADER_LOGO_IMAGE || settingsMap.FAVICON_IMAGE || '/LOGO-HLG-HAUSGERAETE.png'}
                 />
               </StoreLayout>
